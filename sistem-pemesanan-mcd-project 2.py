@@ -21,7 +21,7 @@
 #harga=int(integer)
 
 
-# memilih opsi take away atau dine in 
+# memilih opsi take away atau dine in, ini prosedur
 def pilih_tipe_pesanan():
     # menampilkan opsi take away atau dine in (Sequence)
     print("selamat datang di McDonalds")
@@ -40,13 +40,13 @@ def pilih_tipe_pesanan():
         print(f"nomor meja {no_meja}")
     return pilihan, no_meja
 
-# menampilkan daftar menu ( gabungan Sequence & Looping)
+# menampilkan daftar menu ( gabungan Sequence & Looping) ini prosedur
 def tampilkan_menu(menu, harga):
     print("\nMenu McDonalds")
     for i in range(8):
         print(i + 1, menu[i], "- Rp", harga[i])
 
-# memproses pesanan customer 
+# memproses pesanan customer, ini fungsi
 def proses_pesanan(menu, harga, nama_pesanan, jumlah_pesanan, subtotal_pesanan):
     total = 0 # penanda dan penyimpan total harga
     banyak_pesanan = 0  # Penanda buat array/list menu dan harga yang di loopingkan (yang dipilih oleh customer)
@@ -78,7 +78,7 @@ def proses_pesanan(menu, harga, nama_pesanan, jumlah_pesanan, subtotal_pesanan):
 
     return total, banyak_pesanan
 
-# menghitung diskon untuk pembelian di atas 100k (Fungsi)
+# menghitung diskon untuk pembelian di atas 100k, (kondisional) ini fungsi
 def hitung_diskon(total):
     if total > 100000:
         diskon = int(total * 0.10) # diskon 10%
@@ -87,7 +87,7 @@ def hitung_diskon(total):
     total_akhir = total - diskon
     return diskon, total_akhir
 
-#menghitung jumlah kembalian yang harus diberikan (kita asumsikan pembayaran menggunakan tunai)
+#menghitung jumlah kembalian yang harus diberikan (kita asumsikan pembayaran menggunakan tunai), ini fungsi
 def bayar(total_akhir):
     print(f"\nTotal yang harus dibayar : Rp {total_akhir}")
     bayar_tunai = int(input("Masukkan nominal uang tunai : Rp "))
@@ -100,14 +100,14 @@ def bayar(total_akhir):
     kembalian = bayar_tunai - total_akhir
     return bayar_tunai, kembalian
 
-#mencetak struk pembayaran 
+#mencetak struk pembayaran ini prosedur
 def cetak_struk(pilihan, no_meja, nama_pesanan, jumlah_pesanan, subtotal_pesanan, banyak_pesanan, diskon, total_akhir):
     # MENAMPILKAN STRUK PEMBAYARAN
-    print("\n==============================          =   ===   ===")
-    print("       STRUK PEMBAYARAN                 =    =    =  =")
-    print("==============================          =    =    === ")
+    print("\n==============================       =   =    ====        =   ===   ===")
+    print("       STRUK PEMBAYARAN              = =        ==        =    =    =  =")
+    print("==============================       =   =    ====        =    =    === ")
 
-    # Kondisional tipe pesanan
+    # menampilkan tipe pemesanan di struk (kondisional)
     if pilihan == "1":
         print("Tipe Pesanan : Take Away")
     elif pilihan == "2":
@@ -115,7 +115,7 @@ def cetak_struk(pilihan, no_meja, nama_pesanan, jumlah_pesanan, subtotal_pesanan
 
     print("\nRincian Pesanan:")
 
-    # Looping untuk mencetak elemen Array dari indeks 0 sampai banyak_pesanan - 1
+    # Looping untuk mencetak Array dari pesanan dari indeks 0 sampai banyak_pesanan - 1
     for i in range(banyak_pesanan):
         print(
             f"{i + 1}. {nama_pesanan[i]} x {jumlah_pesanan[i]} = Rp {subtotal_pesanan[i]}"
@@ -157,7 +157,7 @@ nama_pesanan = [""] * 50
 jumlah_pesanan = [0] * 50
 subtotal_pesanan = [0] * 50
 
-# Pemanggilan seluruh subprogram secara berurutan
+# Pemanggilan seluruh subprogram secara berurutan, ini merupakan program utama (sequence, karena berurutan)
 pilihan, no_meja = pilih_tipe_pesanan()
 tampilkan_menu(menu, harga)
 total, banyak_pesanan = proses_pesanan(menu, harga, nama_pesanan, jumlah_pesanan, subtotal_pesanan)
